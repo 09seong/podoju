@@ -1,0 +1,63 @@
+﻿*{box-sizing:border-box}
+:root{--grape:#6435c9;--tint:#f1ebff;--ink:#26212c}
+body{margin:0;color:var(--ink);background:#f7f6fa;font:16px/1.5 Inter,"Malgun Gothic",sans-serif;word-break:keep-all}
+main{background:white;max-width:480px;min-height:100vh;margin:auto;padding:0 20px 32px}
+header{display:flex;align-items:center;gap:8px;height:66px;font-size:23px;font-weight:900;letter-spacing:-1.5px;color:var(--grape);border-bottom:1px solid #eeeaf2}
+h1{font-size:clamp(30px,8vw,38px);line-height:1.22;letter-spacing:-2px;margin:26px 0}
+fieldset{padding:0;margin:0;border:0;min-width:0}
+section{padding:18px 0;border-top:1px solid #eeeaf2}
+h2,section>label:not(.shopping){display:block;font-size:18px;font-weight:750;letter-spacing:-.6px;margin:0 0 10px}
+button,input,summary{font:inherit}
+button,summary{cursor:pointer}
+button{background:white;color:var(--ink);border:1px solid #dcd7e4;border-radius:12px;min-height:44px;padding:6px 12px;font-weight:650}
+button:disabled{opacity:.5}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a98ae9;outline-offset:2px}
+input:not([type=checkbox]){width:100%;min-width:0;border:1px solid #dcd7e4;border-radius:12px;padding:11px 14px;background:#fcfbfd;color:var(--ink)}
+.row,.presets,.stepper,.people,.shopping,.toggle{display:flex;align-items:center;gap:8px}
+.add{flex:none;background:var(--tint);color:var(--grape);border:0;padding-inline:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips:not(:empty){margin-top:10px}
+.chips>*{background:var(--tint);color:#5127a9;border:0;border-radius:18px;padding:6px 13px;font-size:14px;overflow-wrap:anywhere;max-width:100%}
+.presets button{flex:1}
+.presets [aria-pressed=true]{background:var(--tint);border:2px solid var(--grape);color:var(--grape)}
+.money{position:relative;margin-top:8px}
+.money input{padding-right:44px}
+.money span{position:absolute;right:16px;top:10px}
+.people,.toggle{justify-content:space-between}
+.people h2{margin:0}
+.stepper{background:#f7f5fa;border-radius:12px}
+.stepper button{border:0;width:44px;background:transparent;font-size:22px}
+.optional,details{border-block:1px solid #eeeaf2}
+.toggle,summary{padding:13px 0;width:100%;border:0;font-weight:650}
+.extra{display:grid;gap:10px;padding-bottom:14px}
+.extra label{font-size:14px;font-weight:bold}
+.primary{width:100%;margin-top:18px;min-height:52px;background:var(--grape);color:white;border:0;font-size:17px}
+.hero{margin:20px 0;background:var(--tint);border-radius:20px;padding:22px}
+.hero small{color:var(--grape);font-weight:700}
+.hero h1{font-size:28px;margin:8px 0}
+.hero p{margin:0;color:#62586e}
+.cost{margin-top:18px;padding-top:14px;border-top:1px solid #d9cdf3}
+.cost strong{display:block;color:var(--grape);font-size:44px;letter-spacing:-2px;line-height:1.2}
+.shopping{min-height:48px;cursor:pointer}
+.shopping input{width:21px;height:21px;accent-color:var(--grape)}
+.shopping b{margin-left:auto}
+.shopping input:checked+span{text-decoration:line-through;color:#746c7b}
+small{font-size:14px;color:#695f72}
+.notice{background:#fff5de;padding:12px;border-radius:12px}
+.notice button{color:var(--grape)}
+ol{padding-left:25px}li{padding:5px}
+.cards,.fields{display:grid;gap:12px}
+.entry,.menuCard{display:flex;align-items:center;gap:14px;text-align:left;padding:18px 14px;border-radius:16px}
+.entry i{flex:none;display:grid;place-items:center;background:var(--tint);color:var(--grape);width:44px;height:44px;border-radius:14px;font:28px/1 sans-serif}
+.entry strong,.menuCard strong{display:block;font-size:19px}
+.entry small,.menuCard small{display:block;font-weight:400}
+.premiumLink,.summary,.sum{background:var(--tint);border:0;border-radius:12px;padding:14px;color:#50279f}
+.premiumLink{width:100%;margin-top:22px}
+.back{display:block;border:0;padding:0;color:var(--grape);font-size:14px}
+.fields label{font-weight:650}.fields input,.fields select{margin-top:6px}
+.fields select{display:block;width:100%;border-radius:12px;padding:12px;border:1px solid #dcd7e4;background:white;font:inherit;color:inherit}
+.fields .people{display:flex;justify-content:space-between;align-items:center}
+.menuCard{display:grid;gap:5px}.menuCard b,.sum b{color:var(--grape)}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid #d9cdf3;margin-top:16px;padding-top:14px;font-size:14px}
+.prices b{display:block;font-size:clamp(20px,6vw,28px);color:var(--grape)}.prices div:first-child b{color:var(--ink)}
+.sum{display:flex;justify-content:space-between;margin-top:12px}
