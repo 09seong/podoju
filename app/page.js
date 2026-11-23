@@ -1,6 +1,6 @@
 ﻿'use client';
 import { useEffect, useState } from 'react';
-import { requestMenus } from '../lib/recommend';
+import { menuRequest, requestMenus } from '../lib/recommend';
 import { Premium } from './premium';
 
 const won = n => n.toLocaleString('ko-KR')+'원';
@@ -39,23 +39,26 @@ export default function Home(){
   const [menu,select]=useState(null);
   const [error,setError]=useState('');
   const [busy,setBusy]=useState(false);
+  const [simulateError,setSimulateError]=useState(false);
+  useEffect(()=>{if(new URLSearchParams(window.location.search).get('view')==='premium')go('premium')},[]);
   useEffect(()=>{window.scrollTo(0,0)},[screen]);
   const update=(key,value)=>setForm(f=>({...f,[key]:value}));
   const field=(key,label,props={})=><label>{label}<input {...props} value={form[key]} onChange={e=>update(key,e.target.value)}/></label>;
-  function openMode(key){setMode(key);setForm(initial);setError('');go('form')}
+  function openMode(key){setMode(key);setForm(initial);setError('');setSimulateError(false);go('form')}
   function detail(item){select(item);go('detail')}
   async function submit(e){
     e.preventDefault();setBusy(true);setError('');
     try{
-      const found=await requestMenus(mode,form);setMenus(found);
+      const found=await requestMenus(mode,menuRequest(mode,form),{simulateError});setMenus(found);
+      setSimulateError(false);
       if(mode==='search'){
         if(found.length)detail(found[0]);
-        else setError('예시 메뉴를 찾지 못했어요. 제육볶음, 두부 계란찜, 닭가슴살 숙주볶음 중 하나를 입력해 주세요.');
+        else go('empty');
       }else go('results');
-    }catch{setError('메뉴를 불러오지 못했어요. 다시 시도해 주세요.')}
+    }catch{setSimulateError(false);setError('메뉴를 불러오지 못했어요. 입력한 조건으로 다시 시도해 주세요.')}
     finally{setBusy(false)}
   }
-  return <main><Brand/>{screen!=='home'&&<button className="back" onClick={()=>go('home')}>메인으로</button>}
+  return <main><Brand/>{screen!=='home'&&<button className="back" disabled={busy} onClick={()=>go('home')}>메인으로</button>}
     {screen==='home'&&<><h1>오늘은 어떤 메뉴를<br/> 찾고 있어요?</h1><div className="cards">{Object.entries(paths).map(([key,[title,desc,,icon]])=><button className="entry" key={key} onClick={()=>openMode(key)}><i aria-hidden="true">{icon}</i><span><strong>{title}</strong><small>{desc}</small></span></button>)}</div>
     <button className="premiumLink" onClick={()=>go('premium')}>구독제 · 990원</button><small>처음 3회 무료 이용 가능</small></>}
     {screen==='form'&&<><h1>{paths[mode][0]}</h1><form onSubmit={submit}><fieldset disabled={busy} className="fields">
@@ -65,7 +68,9 @@ export default function Home(){
     <div className="people"><b>인원수</b><div className="stepper"><button type="button" disabled={form.servings<=1} aria-label="인원 줄이기" onClick={()=>update('servings',form.servings-1)}>−</button><b>{form.servings}명</b><button type="button" aria-label="인원 늘리기" onClick={()=>update('servings',form.servings+1)}>+</button></div></div>
     {mode==='ai'&&<><label>식단 유형<select value={form.diet} onChange={e=>update('diet',e.target.value)}><option value="">제한 없음</option>{['고단백','저탄수','저칼로리'].map(d=><option key={d}>{d}</option>)}</select></label>
     {field('time','조리 가능 시간 (분)',{type:'number',min:1,required:true})}{field('exclude','제외할 재료',{placeholder:'예: 계란, 양파'})}</>}
-    {error&&<p role="alert">{error}</p>}<button className="primary">{busy?'메뉴 찾는 중…':paths[mode][2]}</button></fieldset></form></>}
+    <details><summary>예시 데이터 테스트</summary><label className="shopping"><input type="checkbox" checked={simulateError} onChange={e=>setSimulateError(e.target.checked)}/>다음 요청에서 오류 한 번 보기</label></details>
+    {error&&<p role="alert">{error}</p>}<button className="primary" aria-live="polite">{busy?'메뉴 찾는 중…':error?'다시 시도':paths[mode][2]}</button></fieldset></form></>}
+    {screen==='empty'&&<><h1>검색 결과가 없어요</h1><p>‘{form.food}’에 해당하는 예시 메뉴를 찾지 못했어요. 제육볶음으로 검색해 보세요.</p><button className="primary" onClick={()=>go('form')}>검색 조건 수정</button></>}
     {screen==='results'&&<><small>예시 추천 · 예시 가격</small><h1>추천 메뉴</h1>
     <p className="summary">{form.servings}인 · {mode==='ai'?[won(Number(form.budget))+' 이하',form.diet,form.time+'분 이내',form.exclude&&form.exclude+' 제외'].filter(Boolean).join(' · '):form.pantry+' 보유'}</p>
     <div className="cards">{menus.map(m=><button className="menuCard" key={m.name} onClick={()=>detail(m)}><strong>{m.name}</strong>{mode==='fridge'&&<small>활용 재료 · {m.owned.map(i=>i.name).join(', ')}</small>}<span>예상 장보기 금액 <b>{won(m.total)}</b></span><small>{m.minutes}분</small></button>)}</div>

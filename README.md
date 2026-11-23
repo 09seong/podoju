@@ -1,15 +1,20 @@
-﻿# podoju
+# podoju
 포도주 팀 | AI 식단·장보기 추천 웹서비스
 
 먹고 싶은 음식, 식단 조건, 냉장고 재료로 메뉴를 찾고 레시피와 장보기 목록을 확인하는 수업 프로젝트입니다. 현재 Next.js + JavaScript 화면은 로컬 예시 데이터로 동작합니다.
 
 ## 실행 방법
 
-Node.js 22 LTS 환경에서 작업 브랜치를 받고 저장소 루트에서 실행합니다.
+Node.js 22 LTS 환경에서 저장소를 내려받습니다.
 
 ```sh
-git fetch origin
-git switch feature/menu-ui
+git clone https://github.com/09seong/podoju.git
+cd podoju
+```
+
+PR 병합 전에 인계본을 확인하려면 `git switch handoff/frontend-api`로 전환합니다. 병합 후에는 최신 `main`에서 실행합니다.
+
+```sh
 npm ci
 npm run dev
 ```
@@ -18,7 +23,7 @@ npm run dev
 
 ## 백엔드 연결 시 확인할 점
 
-- **요청 경계** — 화면은 `lib/recommend.js`의 `requestMenus(mode, form)`을 호출합니다. `search`는 음식 검색, `ai`는 조건별 추천, `fridge`는 냉장고 재료 활용입니다. 실제 API 주소와 JSON 필드명은 팀에서 합의한 뒤 이 함수에서 요청·응답을 변환해 주세요. 현재 예시 가격표와 레시피는 `lib/sample.json`에 있습니다.
+- **요청 경계** — 화면은 `lib/recommend.js`의 `requestMenus(mode, request, options)`을 호출합니다. `search`는 음식 검색, `ai`는 조건별 추천, `fridge`는 냉장고 재료 활용입니다. 실제 API 주소와 JSON 필드명은 팀에서 합의한 뒤 이 함수에서 요청·응답을 변환해 주세요. 경로별 요청·응답 예시는 [프론트엔드 API 인계 문서](docs/frontend-api.md)에 있습니다. 현재 예시 가격표와 레시피는 `lib/sample.json`에 있습니다.
 - **추천 조건** — 예산은 선택한 인원 전체의 장보기 금액(원)입니다. 조건별 추천은 예산·식단·조리 시간·제외 재료를 적용해 최대 3개를 반환합니다. 결과가 없으면 빈 배열을 반환합니다. 현재 보유 재료는 이름만 받고 필요한 양이 충분하다고 가정합니다.
 - **두 금액** — `cost`는 레시피에서 사용하는 분량의 가치, `total`은 부족한 재료를 판매 포장 단위로 구매하는 금액입니다. 예를 들어 500g에 6,000원인 돼지고기를 300g 쓰면 사용 원가는 3,600원이고 한 팩 구매액은 6,000원입니다. 이미 충분히 보유하면 구매액만 0원입니다. 실제 가격 계산은 백엔드가 맡고, 장보기 체크는 합계를 바꾸지 않습니다.
 - **결제** — 구독제는 자동 갱신 없는 **990원 단건 테스트 결제**입니다. ‘처음 3회 무료’는 안내 문구이며 추천 기능은 계속 이용할 수 있습니다. 결제창 호출은 `app/premium.js`, 결과 처리는 `app/payment/result/page.js`, 서버 승인은 `app/api/payment/confirm/route.js`에 있습니다. 팀원 백엔드로 승인을 옮길 때는 승인 요청을 한 곳에서만 보내고, 주문번호·결제 키·990원·승인 상태를 확인한 뒤 성공을 표시해 주세요.
