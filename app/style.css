@@ -61,3 +61,10 @@ ol{padding-left:25px}li{padding:5px}
 .prices{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid #d9cdf3;margin-top:16px;padding-top:14px;font-size:14px}
 .prices b{display:block;font-size:clamp(20px,6vw,28px);color:var(--grape)}.prices div:first-child b{color:var(--ink)}
 .sum{display:flex;justify-content:space-between;margin-top:12px}
+main{overflow-wrap:anywhere}
+.cards,.menuCard,.fields{grid-template-columns:minmax(0,1fr)}
+.shopping span,.entry span{min-width:0}
+.shopping span small{display:block}
+.shopping b,.shopping input{flex-shrink:0}
+.prices{grid-template-columns:repeat(2,minmax(0,1fr))}
+.action{display:grid;place-items:center;border-radius:12px;text-decoration:none;font-weight:650}
