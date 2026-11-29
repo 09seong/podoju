@@ -43,6 +43,7 @@ function Detail({menu}) {
         {i.cost != null && (
           <small> · 사용 원가: {won(i.cost)}</small>
         )}
+        {i.priceNote && <small> · {i.priceNote}</small>}
         <small> · 추가 구매 0원</small>
       </p>
     ))
@@ -57,6 +58,7 @@ function Detail({menu}) {
     <span>
       {i.name}
       <small>{i.purchase}</small>
+      {i.priceNote && <small>{i.priceNote}</small>}
       {i.surveyDate && <small>참가격 · {i.surveyDate} 조사</small>}
       {i.cost != null && (
         <small>사용 원가: {won(i.cost)}</small>
