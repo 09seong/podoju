@@ -1,1 +1,423 @@
-{}
+{
+  "두부": {
+    "product": "행복한콩 부침두부(300g)",
+    "unit": "g",
+    "package_quantity": 300,
+    "package_price": 1587,
+    "date": "2026-10-23"
+  },
+  "찌개두부": {
+    "product": "행복한콩 찌개두부(300g)",
+    "unit": "g",
+    "package_quantity": 300,
+    "package_price": 1575,
+    "date": "2026-10-23"
+  },
+  "달걀": {
+    "product": "CJ 1등급 깨끗한 계란(10개)",
+    "unit": "개",
+    "package_quantity": 10,
+    "package_price": 7500,
+    "date": "2026-10-23"
+  },
+  "대파": {
+    "product": "대파(흙대파, 500~800g)",
+    "unit": "g",
+    "package_quantity": 500,
+    "package_price": 3137,
+    "date": "2026-10-23",
+    "max_quantity": 800
+  },
+  "양파": {
+    "product": "양파(껍질 있는 망포장, 1.5kg)",
+    "unit": "g",
+    "package_quantity": 1500,
+    "package_price": 3888,
+    "date": "2026-10-23"
+  },
+  "즉석밥": {
+    "product": "햇반(210g)",
+    "unit": "g",
+    "package_quantity": 210,
+    "package_price": 2028,
+    "date": "2026-10-23"
+  },
+  "식용유": {
+    "product": "오뚜기 콩기름(900ml)",
+    "unit": "ml",
+    "package_quantity": 900,
+    "package_price": 5948,
+    "date": "2026-10-23"
+  },
+  "간장": {
+    "product": "양조간장 501(500ml)",
+    "unit": "ml",
+    "package_quantity": 500,
+    "package_price": 6577,
+    "date": "2026-10-23"
+  },
+  "진간장": {
+    "product": "진간장 금F3(860ml)",
+    "unit": "ml",
+    "package_quantity": 860,
+    "package_price": 7972,
+    "date": "2026-10-23"
+  },
+  "참기름": {
+    "product": "오뚜기 참기름(320ml)",
+    "unit": "ml",
+    "package_quantity": 320,
+    "package_price": 13617,
+    "date": "2026-10-23"
+  },
+  "고추장": {
+    "product": "순창 100% 현미 태양초 찰고추장(500g)",
+    "unit": "g",
+    "package_quantity": 500,
+    "package_price": 14642,
+    "date": "2026-10-23"
+  },
+  "된장": {
+    "product": "해찬들 재래식 된장(1kg)",
+    "unit": "g",
+    "package_quantity": 1000,
+    "package_price": 10613,
+    "date": "2026-10-23"
+  },
+  "고춧가루": {
+    "product": "친정엄마 순한 고춧가루(200g)",
+    "unit": "g",
+    "package_quantity": 200,
+    "package_price": 15380,
+    "date": "2026-10-23"
+  },
+  "참깨": {
+    "product": "오뚜기 옛날 볶음참깨(100g)",
+    "unit": "g",
+    "package_quantity": 100,
+    "package_price": 4075,
+    "date": "2026-10-23"
+  },
+  "설탕": {
+    "product": "백설 하얀설탕(1kg)",
+    "unit": "g",
+    "package_quantity": 1000,
+    "package_price": 2385,
+    "date": "2026-10-23"
+  },
+  "소금": {
+    "product": "백설 구운소금(500g)",
+    "unit": "g",
+    "package_quantity": 500,
+    "package_price": 2731,
+    "date": "2026-10-23"
+  },
+  "콩나물": {
+    "product": "CJ 행복한콩 안심아삭 콩나물(380g)",
+    "unit": "g",
+    "package_quantity": 380,
+    "package_price": 1834,
+    "date": "2026-10-23"
+  },
+  "목살": {
+    "product": "돼지고기 목살(100g)",
+    "unit": "g",
+    "package_quantity": 100,
+    "package_price": 4112,
+    "date": "2026-10-23",
+    "basis": "weight"
+  },
+  "삼겹살": {
+    "product": "돼지고기 삼겹살(100g)",
+    "unit": "g",
+    "package_quantity": 100,
+    "package_price": 4189,
+    "date": "2026-10-23",
+    "basis": "weight"
+  },
+  "깐마늘": {
+    "product": "마늘(깐마늘, 100g)",
+    "unit": "g",
+    "package_quantity": 100,
+    "package_price": 1706,
+    "date": "2026-10-23",
+    "basis": "weight"
+  },
+  "당근": {
+    "product": "당근(흙당근, 100g)",
+    "unit": "g",
+    "package_quantity": 100,
+    "package_price": 597,
+    "date": "2026-10-23",
+    "basis": "weight"
+  },
+  "감자": {
+    "product": "감자(껍질 있는 감자, 100g)",
+    "unit": "g",
+    "package_quantity": 100,
+    "package_price": 574,
+    "date": "2026-10-23",
+    "basis": "weight"
+  },
+  "깻잎": {
+    "product": "깻잎(100g)",
+    "unit": "g",
+    "package_quantity": 100,
+    "package_price": 3372,
+    "date": "2026-10-23",
+    "basis": "weight"
+  },
+  "느타리버섯": {
+    "product": "느타리버섯(100g)",
+    "unit": "g",
+    "package_quantity": 100,
+    "package_price": 3735,
+    "date": "2026-10-23",
+    "basis": "weight"
+  },
+  "양송이버섯": {
+    "product": "양송이버섯(100g)",
+    "unit": "g",
+    "package_quantity": 100,
+    "package_price": 3438,
+    "date": "2026-10-23",
+    "basis": "weight"
+  },
+  "풋고추": {
+    "product": "풋고추(100g)",
+    "unit": "g",
+    "package_quantity": 100,
+    "package_price": 2118,
+    "date": "2026-10-23",
+    "basis": "weight"
+  },
+  "소등심": {
+    "product": "쇠고기 등심(1등급, 100g)",
+    "unit": "g",
+    "package_quantity": 100,
+    "package_price": 16588,
+    "date": "2026-10-23",
+    "basis": "weight"
+  },
+  "소불고기용": {
+    "product": "쇠고기 불고기(1등급, 100g)",
+    "unit": "g",
+    "package_quantity": 100,
+    "package_price": 6057,
+    "date": "2026-10-23",
+    "basis": "weight"
+  },
+  "배추": {
+    "product": "배추(1.5~2kg)",
+    "unit": "g",
+    "package_quantity": 1500,
+    "package_price": 8898,
+    "date": "2026-10-23",
+    "max_quantity": 2000
+  },
+  "시금치": {
+    "product": "시금치(250~400g)",
+    "unit": "g",
+    "package_quantity": 250,
+    "package_price": 4014,
+    "date": "2026-10-23",
+    "max_quantity": 400
+  },
+  "무": {
+    "product": "무(줄기 없는 무, 1.5kg)",
+    "unit": "g",
+    "package_quantity": 1500,
+    "package_price": 4374,
+    "date": "2026-10-23"
+  },
+  "밀가루": {
+    "product": "백설 중력 밀가루(1kg)",
+    "unit": "g",
+    "package_quantity": 1000,
+    "package_price": 1722,
+    "date": "2026-10-23"
+  },
+  "부침가루": {
+    "product": "오뚜기 부침가루(1kg)",
+    "unit": "g",
+    "package_quantity": 1000,
+    "package_price": 3606,
+    "date": "2026-10-23"
+  },
+  "쌀": {
+    "product": "임금님표 이천쌀(4kg)",
+    "unit": "g",
+    "package_quantity": 4000,
+    "package_price": 27980,
+    "date": "2026-10-23"
+  },
+  "현미": {
+    "product": "현미(3kg)",
+    "unit": "g",
+    "package_quantity": 3000,
+    "package_price": 14900,
+    "date": "2026-10-23"
+  },
+  "김치": {
+    "product": "양반 포기김치(1.9kg)",
+    "unit": "g",
+    "package_quantity": 1900,
+    "package_price": 17953,
+    "date": "2026-10-23"
+  },
+  "소면": {
+    "product": "백설 소면(900g)",
+    "unit": "g",
+    "package_quantity": 900,
+    "package_price": 3475,
+    "date": "2026-10-23"
+  },
+  "당면": {
+    "product": "옛날 자른당면(300g)",
+    "unit": "g",
+    "package_quantity": 300,
+    "package_price": 5422,
+    "date": "2026-10-23"
+  },
+  "스파게티면": {
+    "product": "오뚜기 프레스코 스파게티(500g)",
+    "unit": "g",
+    "package_quantity": 500,
+    "package_price": 3346,
+    "date": "2026-10-23"
+  },
+  "어묵": {
+    "product": "삼호어묵 안심얇은사각(400g)",
+    "unit": "g",
+    "package_quantity": 400,
+    "package_price": 4453,
+    "date": "2026-10-23"
+  },
+  "참치캔": {
+    "product": "동원참치 라이트스탠다드(150g)",
+    "unit": "g",
+    "package_quantity": 150,
+    "package_price": 2816,
+    "date": "2026-10-23"
+  },
+  "베이컨": {
+    "product": "주부9단 베이컨(180g)",
+    "unit": "g",
+    "package_quantity": 180,
+    "package_price": 7990,
+    "date": "2026-10-23"
+  },
+  "우유": {
+    "product": "서울우유 흰우유(1L)",
+    "unit": "ml",
+    "package_quantity": 1000,
+    "package_price": 3127,
+    "date": "2026-10-23"
+  },
+  "버터": {
+    "product": "서울우유 버터(450g)",
+    "unit": "g",
+    "package_quantity": 450,
+    "package_price": 11762,
+    "date": "2026-10-23"
+  },
+  "체다치즈": {
+    "product": "서울우유 체다슬라이스치즈(270g)",
+    "unit": "g",
+    "package_quantity": 270,
+    "package_price": 7063,
+    "date": "2026-10-23"
+  },
+  "마요네즈": {
+    "product": "오뚜기 고소한 골드 마요네즈(500g)",
+    "unit": "g",
+    "package_quantity": 500,
+    "package_price": 7358,
+    "date": "2026-10-23"
+  },
+  "케첩": {
+    "product": "오뚜기 토마토 케찹(500g)",
+    "unit": "g",
+    "package_quantity": 500,
+    "package_price": 4204,
+    "date": "2026-10-23"
+  },
+  "식초": {
+    "product": "오뚜기 사과식초(900ml)",
+    "unit": "ml",
+    "package_quantity": 900,
+    "package_price": 4154,
+    "date": "2026-10-23"
+  },
+  "쌈장": {
+    "product": "해찬들 사계절 쌈장(500g)",
+    "unit": "g",
+    "package_quantity": 500,
+    "package_price": 5567,
+    "date": "2026-10-23"
+  },
+  "물엿": {
+    "product": "오뚜기 옛날 물엿(1.2kg)",
+    "unit": "g",
+    "package_quantity": 1200,
+    "package_price": 5553,
+    "date": "2026-10-23"
+  },
+  "올리고당": {
+    "product": "백설 요리 올리고당(1.2kg)",
+    "unit": "g",
+    "package_quantity": 1200,
+    "package_price": 5642,
+    "date": "2026-10-23"
+  },
+  "꿀": {
+    "product": "동서 벌꿀(600g)",
+    "unit": "g",
+    "package_quantity": 600,
+    "package_price": 22680,
+    "date": "2026-10-23"
+  },
+  "단무지": {
+    "product": "풀무원 김밥단무지(400g)",
+    "unit": "g",
+    "package_quantity": 400,
+    "package_price": 2966,
+    "date": "2026-10-23"
+  },
+  "미역": {
+    "product": "오뚜기 옛날 미역(100g)",
+    "unit": "g",
+    "package_quantity": 100,
+    "package_price": 4962,
+    "date": "2026-10-23"
+  },
+  "카레가루": {
+    "product": "오뚜기카레 순한맛(100g)",
+    "unit": "g",
+    "package_quantity": 100,
+    "package_price": 3049,
+    "date": "2026-10-23"
+  },
+  "새우": {
+    "product": "흰다리새우(100g)",
+    "unit": "g",
+    "package_quantity": 100,
+    "package_price": 2944,
+    "date": "2026-10-23",
+    "basis": "weight"
+  },
+  "훈제오리": {
+    "product": "스모크델리 훈제오리(500g)",
+    "unit": "g",
+    "package_quantity": 500,
+    "package_price": 14980,
+    "date": "2026-10-23"
+  },
+  "연어": {
+    "product": "항공직송 동원생연어(350g)",
+    "unit": "g",
+    "package_quantity": 350,
+    "package_price": 23875,
+    "date": "2026-10-23"
+  }
+}
