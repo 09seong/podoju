@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { menuRequest, requestMenus } from '../lib/recommend';
 import { Premium } from './premium';
 
-const won = n => n.toLocaleString('ko-KR')+'원';
+const won = n => n == null || !Number.isFinite(n) ? '가격 확인 필요' : n.toLocaleString('ko-KR') + '원';
 const paths = {
   search:['먹고 싶은 음식 검색','먹고 싶은 메뉴의 재료와 장보기 비용을 확인해요.','재료·비용 확인하기','⌕'],
   ai:['조건별 AI 추천','예산과 식단에 맞는 메뉴 3개를 비교해요.','메뉴 3개 추천받기','✦'],
@@ -20,13 +20,43 @@ function Brand() {
 
 function Detail({menu}) {
   const [tab,setTab]=useState('재료·장보기');
-  return <><div className="hero"><small>예시 가격</small><h1>{menu.name}</h1><p>{menu.servings}인분 · {menu.minutes}분</p>
+  return <><div className="hero"><small>KAMIS 조사 가격 기반 · 실제 구매가격과 다를 수 있음</small><h1>{menu.name}</h1><p>{menu.servings}인분 · {menu.minutes}분</p>
     <div className="prices"><div>재료 사용 원가<b>{won(menu.cost)}</b></div><div>예상 장보기 금액<b>{won(menu.total)}</b></div></div></div>
     <div className="presets">{['재료·장보기','조리 순서'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</div>
     <div hidden={tab!=='재료·장보기'}><section><h2>레시피 재료</h2><p>{menu.ingredients.map(i=>i.name+' '+i.amount).join(' · ')}</p></section>
-    <section><h2>보유 재료</h2>{menu.owned.map(i=>i.name).join(' · ') || '입력한 보유 재료가 없어요.'}</section>
+    
+<section>
+  <h2>보유 재료</h2>
+  {menu.owned.length === 0 ? (
+    <p>입력한 보유 재료가 없어요.</p>
+  ) : (
+    menu.owned.map((i) => (
+      <p key={i.name}>
+        {i.name} ({i.amount})
+        {i.cost != null && (
+          <small> · 사용 원가: {won(i.cost)}</small>
+        )}
+        <small> · 추가 구매 0원</small>
+      </p>
+    ))
+  )}
+</section>
+
     <section><h2>장보기 체크리스트</h2>{menu.shopping.length===0&&<p>추가로 살 재료가 없어요.</p>}
-    {menu.shopping.map(i=><label key={i.name} className="shopping"><input type="checkbox"/><span>{i.name} <small>{i.purchase}</small></span><b>{won(i.price)}</b></label>)}
+
+{menu.shopping.map(i => (
+  <label key={i.name} className="shopping">
+    <input type="checkbox" />
+    <span>
+      {i.name}
+      <small>{i.purchase}</small>
+      {i.cost != null && (
+        <small>사용 원가: {won(i.cost)}</small>
+      )}
+    </span>
+    <b>{won(i.price)}</b>
+  </label>
+))}
     <div className="sum">예상 합계 <b>{won(menu.total)}</b></div></section></div>
     {tab==='조리 순서'&&<ol>{menu.steps.map(step=><li key={step}>{step}</li>)}</ol>}</>;
 }
@@ -71,7 +101,7 @@ export default function Home(){
     <details><summary>예시 데이터 테스트</summary><label className="shopping"><input type="checkbox" checked={simulateError} onChange={e=>setSimulateError(e.target.checked)}/>다음 요청에서 오류 한 번 보기</label></details>
     {error&&<p role="alert">{error}</p>}<button className="primary" aria-live="polite">{busy?'메뉴 찾는 중…':error?'다시 시도':paths[mode][2]}</button></fieldset></form></>}
     {screen==='empty'&&<><h1>검색 결과가 없어요</h1><p>‘{form.food}’에 해당하는 예시 메뉴를 찾지 못했어요. 제육볶음으로 검색해 보세요.</p><button className="primary" onClick={()=>go('form')}>검색 조건 수정</button></>}
-    {screen==='results'&&<><small>예시 추천 · 예시 가격</small><h1>추천 메뉴</h1>
+    {screen==='results'&&<><small>AI 추천 · 식재료별 가격 조회</small><h1>추천 메뉴</h1>
     <p className="summary">{form.servings}인 · {mode==='ai'?[won(Number(form.budget))+' 이하',form.diet,form.time+'분 이내',form.exclude&&form.exclude+' 제외'].filter(Boolean).join(' · '):form.pantry+' 보유'}</p>
     <div className="cards">{menus.map(m=><button className="menuCard" key={m.name} onClick={()=>detail(m)}><strong>{m.name}</strong>{mode==='fridge'&&<small>활용 재료 · {m.owned.map(i=>i.name).join(', ')}</small>}<span>예상 장보기 금액 <b>{won(m.total)}</b></span><small>{m.minutes}분</small></button>)}</div>
     {!menus.length&&<p>조건에 맞는 예시 메뉴가 없어요. 입력 조건을 바꿔 보세요.</p>}<button className="primary" onClick={()=>go('form')}>조건 수정</button></>}
