@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 import { NextResponse } from "next/server";
 
-import { calculateIngredientPriceWithKamis } from "../../../../lib/priceCalculator";
+import { calculateIngredientPriceWithKamis, normalizeIngredientName } from "../../../../lib/priceCalculator";
 import { getKamisIngredientPrices } from "../../../../lib/kamis";
 
 export async function POST(request) {
@@ -74,6 +74,7 @@ const response = await ai.models.generateContent({
 5. 가격은 생성하지 마세요.
 
 6. 채소, 곡물, 육류 등 무게로 측정할 수 있는 재료는 가능한 한 g 단위로 작성하세요. 예: 양파 150g, 감자 200g, 토마토 100g.
+달걀은 개, 식용유·간장·참기름은 ml, 두부는 g 단위를 사용하세요.
 
 `,
   config: {
@@ -112,9 +113,8 @@ if (
   );
 }
 
-const normalizeName = (name) => name.replace(/\s+/g, "").trim();
 
-const ownedSet = new Set(ownedNames.map(normalizeName));
+const ownedSet = new Set(ownedNames.map(normalizeIngredientName));
 
 let kamisItems = [];
 
@@ -126,7 +126,7 @@ try {
 
 const pricedMenus = menus.map((menu) => {
   const ingredients = menu.ingredients.map((ingredient) => {
-    const owned = ownedSet.has(normalizeName(ingredient.name));
+    const owned = ownedSet.has(normalizeIngredientName(ingredient.name));
 
 
 const calculated = calculateIngredientPriceWithKamis(
