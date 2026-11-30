@@ -18,10 +18,17 @@ function Brand() {
 }
 
 
+function PriceSummary({items, field, label}) {
+  const known = items.filter(item => Number.isFinite(item[field]));
+  const missing = items.length - known.length;
+  const subtotal = known.reduce((sum, item) => sum + item[field], 0);
+  return <>{label}{missing > 0 && known.length > 0 ? ' 소계' : ''}<b>{missing && !known.length ? '—' : won(subtotal)}</b>{missing > 0 && <small>{missing}개 가격 미확인</small>}</>;
+}
+
 function Detail({menu}) {
   const [tab,setTab]=useState('재료·장보기');
-  return <><div className="hero"><small>KAMIS 조사 가격 기반 · 실제 구매가격과 다를 수 있음</small><h1>{menu.name}</h1><p>{menu.servings}인분 · {menu.minutes}분</p>
-    <div className="prices"><div>재료 사용 원가<b>{won(menu.cost)}</b></div><div>예상 장보기 금액<b>{won(menu.total)}</b></div></div></div>
+  return <><div className="hero"><small>참가격·KAMIS 조사 기준 · 예상 금액</small><h1>{menu.name}</h1><p>{menu.servings}인분 · {menu.minutes}분</p>
+    <div className="prices"><div><PriceSummary items={menu.ingredients} field="cost" label="재료 사용 원가" /></div><div><PriceSummary items={menu.shopping} field="price" label="예상 장보기 금액" /></div></div></div>
     <div className="presets">{['재료·장보기','조리 순서'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</div>
     <div hidden={tab!=='재료·장보기'}><section><h2>레시피 재료</h2><p>{menu.ingredients.map(i=>i.name+' '+i.amount).join(' · ')}</p></section>
     
@@ -36,6 +43,7 @@ function Detail({menu}) {
         {i.cost != null && (
           <small> · 사용 원가: {won(i.cost)}</small>
         )}
+        {i.priceNote && <small> · {i.priceNote}</small>}
         <small> · 추가 구매 0원</small>
       </p>
     ))
@@ -50,14 +58,16 @@ function Detail({menu}) {
     <span>
       {i.name}
       <small>{i.purchase}</small>
+      {i.priceNote && <small>{i.priceNote}</small>}
+      {i.surveyDate && <small>참가격 · {i.surveyDate} 조사</small>}
       {i.cost != null && (
         <small>사용 원가: {won(i.cost)}</small>
       )}
     </span>
-    <b>{won(i.price)}</b>
+    <b>{i.price == null ? '—' : won(i.price)}</b>
   </label>
 ))}
-    <div className="sum">예상 합계 <b>{won(menu.total)}</b></div></section></div>
+    <div className="sum"><PriceSummary items={menu.shopping} field="price" label="예상 구매액" /></div></section></div>
     {tab==='조리 순서'&&<ol>{menu.steps.map(step=><li key={step}>{step}</li>)}</ol>}</>;
 }
 
@@ -103,7 +113,7 @@ export default function Home(){
     {screen==='empty'&&<><h1>검색 결과가 없어요</h1><p>‘{form.food}’에 해당하는 예시 메뉴를 찾지 못했어요. 제육볶음으로 검색해 보세요.</p><button className="primary" onClick={()=>go('form')}>검색 조건 수정</button></>}
     {screen==='results'&&<><small>AI 추천 · 식재료별 가격 조회</small><h1>추천 메뉴</h1>
     <p className="summary">{form.servings}인 · {mode==='ai'?[won(Number(form.budget))+' 이하',form.diet,form.time+'분 이내',form.exclude&&form.exclude+' 제외'].filter(Boolean).join(' · '):form.pantry+' 보유'}</p>
-    <div className="cards">{menus.map(m=><button className="menuCard" key={m.name} onClick={()=>detail(m)}><strong>{m.name}</strong>{mode==='fridge'&&<small>활용 재료 · {m.owned.map(i=>i.name).join(', ')}</small>}<span>예상 장보기 금액 <b>{won(m.total)}</b></span><small>{m.minutes}분</small></button>)}</div>
+    <div className="cards">{menus.map(m=><button className="menuCard" key={m.name} onClick={()=>detail(m)}><strong>{m.name}</strong>{mode==='fridge'&&<small>활용 재료 · {m.owned.map(i=>i.name).join(', ')}</small>}<span><PriceSummary items={m.shopping} field="price" label="예상 장보기 금액" /></span><small>{m.minutes}분</small></button>)}</div>
     {!menus.length&&<p>조건에 맞는 예시 메뉴가 없어요. 입력 조건을 바꿔 보세요.</p>}<button className="primary" onClick={()=>go('form')}>조건 수정</button></>}
     {screen==='detail'&&<><Detail menu={menu}/><button className="primary" onClick={()=>go(mode==='search'?'form':'results')}>{mode==='search'?'검색 조건 수정':'비교 목록으로'}</button></>}
     {screen==='premium'&&<Premium/>}</main>;
