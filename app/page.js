@@ -79,23 +79,22 @@ export default function Home(){
   const [menu,select]=useState(null);
   const [error,setError]=useState('');
   const [busy,setBusy]=useState(false);
-  const [simulateError,setSimulateError]=useState(false);
   useEffect(()=>{if(new URLSearchParams(window.location.search).get('view')==='premium')go('premium')},[]);
   useEffect(()=>{window.scrollTo(0,0)},[screen]);
   const update=(key,value)=>setForm(f=>({...f,[key]:value}));
   const field=(key,label,props={})=><label>{label}<input {...props} value={form[key]} onChange={e=>update(key,e.target.value)}/></label>;
-  function openMode(key){setMode(key);setForm(initial);setError('');setSimulateError(false);go('form')}
+  function openMode(key){setMode(key);setForm(initial);setError('');go('form')}
   function detail(item){select(item);go('detail')}
   async function submit(e){
     e.preventDefault();setBusy(true);setError('');
     try{
-      const found=await requestMenus(mode,menuRequest(mode,form),{simulateError});setMenus(found);
-      setSimulateError(false);
+      const found=await requestMenus(mode,menuRequest(mode,form));setMenus(found);
+
       if(mode==='search'){
         if(found.length)detail(found[0]);
         else go('empty');
       }else go('results');
-    }catch{setSimulateError(false);setError('메뉴를 불러오지 못했어요. 입력한 조건으로 다시 시도해 주세요.')}
+    }catch{;setError('메뉴를 불러오지 못했어요. 입력한 조건으로 다시 시도해 주세요.')}
     finally{setBusy(false)}
   }
   return <main><Brand/>{screen!=='home'&&<button className="back" disabled={busy} onClick={()=>go('home')}>메인으로</button>}
@@ -103,18 +102,17 @@ export default function Home(){
     <button className="premiumLink" onClick={()=>go('premium')}>구독제 · 990원</button><small>처음 3회 무료 이용 가능</small></>}
     {screen==='form'&&<><h1>{paths[mode][0]}</h1><form onSubmit={submit}><fieldset disabled={busy} className="fields">
     {mode==='search'&&field('food','음식 이름',{required:true,placeholder:'예: 제육볶음'})}
-    {mode==='fridge'&&<>{field('pantry','보유 재료',{required:true,placeholder:'예: 계란, 두부, 양파'})}<small>쉼표로 나눠 입력해 주세요. 보유 재료는 필요한 양이 충분한 것으로 계산해요.</small></>}
+    {(mode==='search'||mode==='fridge')&&<>{field('pantry',mode==='search'?'보유 재료 (선택)':'보유 재료',{required:mode==='fridge',placeholder:'예: 계란, 두부, 양파'})}<small>쉼표로 나눠 입력해 주세요. 보유 재료는 필요한 양이 충분한 것으로 계산해요.</small></>}
     {mode==='ai'&&<>{field('budget','전체 인원의 장보기 예산 (원)',{type:'number',min:0,required:true})}<div className="presets">{[5000,10000,20000].map(n=><button key={n} type="button" aria-pressed={Number(form.budget)===n} onClick={()=>update('budget',n)}>{won(n)}</button>)}</div></>}
     <div className="people"><b>인원수</b><div className="stepper"><button type="button" disabled={form.servings<=1} aria-label="인원 줄이기" onClick={()=>update('servings',form.servings-1)}>−</button><b>{form.servings}명</b><button type="button" aria-label="인원 늘리기" onClick={()=>update('servings',form.servings+1)}>+</button></div></div>
     {mode==='ai'&&<><label>식단 유형<select value={form.diet} onChange={e=>update('diet',e.target.value)}><option value="">제한 없음</option>{['고단백','저탄수','저칼로리'].map(d=><option key={d}>{d}</option>)}</select></label>
     {field('time','조리 가능 시간 (분)',{type:'number',min:1,required:true})}{field('exclude','제외할 재료',{placeholder:'예: 계란, 양파'})}</>}
-    <details><summary>예시 데이터 테스트</summary><label className="shopping"><input type="checkbox" checked={simulateError} onChange={e=>setSimulateError(e.target.checked)}/>다음 요청에서 오류 한 번 보기</label></details>
     {error&&<p role="alert">{error}</p>}<button className="primary" aria-live="polite">{busy?'메뉴 찾는 중…':error?'다시 시도':paths[mode][2]}</button></fieldset></form></>}
-    {screen==='empty'&&<><h1>검색 결과가 없어요</h1><p>‘{form.food}’에 해당하는 예시 메뉴를 찾지 못했어요. 제육볶음으로 검색해 보세요.</p><button className="primary" onClick={()=>go('form')}>검색 조건 수정</button></>}
+    {screen==='empty'&&<><h1>검색 결과가 없어요</h1><p>‘{form.food}’에 해당하는 메뉴를 찾지 못했어요. 음식 이름을 바꿔 보세요.</p><button className="primary" onClick={()=>go('form')}>검색 조건 수정</button></>}
     {screen==='results'&&<><small>AI 추천 · 식재료별 가격 조회</small><h1>추천 메뉴</h1>
     <p className="summary">{form.servings}인 · {mode==='ai'?[won(Number(form.budget))+' 이하',form.diet,form.time+'분 이내',form.exclude&&form.exclude+' 제외'].filter(Boolean).join(' · '):form.pantry+' 보유'}</p>
     <div className="cards">{menus.map(m=><button className="menuCard" key={m.name} onClick={()=>detail(m)}><strong>{m.name}</strong>{mode==='fridge'&&<small>활용 재료 · {m.owned.map(i=>i.name).join(', ')}</small>}<span><PriceSummary items={m.shopping} field="price" label="예상 장보기 금액" /></span><small>{m.minutes}분</small></button>)}</div>
-    {!menus.length&&<p>조건에 맞는 예시 메뉴가 없어요. 입력 조건을 바꿔 보세요.</p>}<button className="primary" onClick={()=>go('form')}>조건 수정</button></>}
+    {!menus.length&&<p>조건에 맞는 메뉴가 없어요. 입력 조건을 바꿔 보세요.</p>}<button className="primary" onClick={()=>go('form')}>조건 수정</button></>}
     {screen==='detail'&&<><Detail menu={menu}/><button className="primary" onClick={()=>go(mode==='search'?'form':'results')}>{mode==='search'?'검색 조건 수정':'비교 목록으로'}</button></>}
     {screen==='premium'&&<Premium/>}</main>;
 }
