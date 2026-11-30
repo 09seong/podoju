@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 
 import {
   calculateIngredientPriceWithAPIs,
+  normalizeIngredientName,
 } from "../../../../lib/priceCalculator";
 
 import {
@@ -12,7 +13,7 @@ import {
 
 export async function POST(request) {
   try {
-    const { food, servings } = await request.json();
+    const { food, servings, pantry = [] } = await request.json();
 
     const requestedServings = Number(servings);
 
@@ -30,6 +31,11 @@ export async function POST(request) {
         { status: 400 }
       );
     }
+
+    if (!Array.isArray(pantry) || !pantry.every(name => typeof name === "string" && name.trim())) {
+      return NextResponse.json({ error: "보유 재료는 이름 목록으로 입력해 주세요." }, { status: 400 });
+    }
+    const pantryNames = new Set(pantry.map(normalizeIngredientName));
 
     // 2. Gemini API 키 확인
     if (!process.env.GEMINI_API_KEY) {
@@ -141,39 +147,22 @@ ${requestedServings}인분 기준으로 해당 음식의 레시피 1개를 작�
     // KAMIS → 한국소비자원 API → CSV 기반 데이터
     const ingredients = await Promise.all(
       menu.ingredients.map(async (ingredient) => {
+        const owned = pantryNames.has(normalizeIngredientName(ingredient.name));
         try {
-          const result =
-            await calculateIngredientPriceWithAPIs(
-              ingredient.name,
-              ingredient.quantity,
-              ingredient.unit,
-              false,
-              kamisItems
-            );
-
-          return result ?? {
-            name: ingredient.name,
-            amount: `${ingredient.quantity}${ingredient.unit}`,
-            owned: false,
-            cost: null,
-            purchase: "가격 확인 필요",
-            price: null,
-          };
-        } catch (error) {
-          console.error(
-            `${ingredient.name} 가격 조회 오류:`,
-            error
+          const result = await calculateIngredientPriceWithAPIs(
+            ingredient.name, ingredient.quantity, ingredient.unit, owned, kamisItems
           );
-
-          return {
-            name: ingredient.name,
-            amount: `${ingredient.quantity}${ingredient.unit}`,
-            owned: false,
-            cost: null,
-            purchase: "가격 확인 필요",
-            price: null,
-          };
+          if (result) return result;
+        } catch (error) {
+          console.error(`${ingredient.name} 가격 조회 오류:`, error);
         }
+        return {
+          name: ingredient.name,
+          amount: `${ingredient.quantity}${ingredient.unit}`,
+          owned, cost: null,
+          purchase: owned ? "구매 불필요" : "가격 확인 필요",
+          price: owned ? 0 : null,
+        };
       })
     );
 
@@ -186,7 +175,8 @@ ${requestedServings}인분 기준으로 해당 음식의 레시피 1개를 작�
           Number.isFinite(value)
       );
 
-    const knownPrices = ingredients
+    const shopping = ingredients.filter(item => !item.owned);
+    const knownPrices = shopping
       .map((item) => item.price)
       .filter(
         (value) =>
@@ -203,7 +193,7 @@ ${requestedServings}인분 기준으로 해당 음식의 레시피 1개를 작�
         : null;
 
     const totalPurchasePrice =
-      knownPrices.length > 0
+      shopping.length === 0 || knownPrices.length > 0
         ? knownPrices.reduce(
             (sum, value) => sum + value,
             0
@@ -211,7 +201,7 @@ ${requestedServings}인분 기준으로 해당 음식의 레시피 1개를 작�
         : null;
 
     const unknownPriceCount =
-      ingredients.length - knownPrices.length;
+      shopping.length - knownPrices.length;
 
     // 8. 프론트엔드에 결과 반환
     return NextResponse.json([
@@ -223,8 +213,8 @@ ${requestedServings}인분 기준으로 해당 음식의 레시피 1개를 작�
         servings: requestedServings,
 
         ingredients,
-        owned: [],
-        shopping: ingredients,
+        owned: ingredients.filter(item => item.owned),
+        shopping,
 
         cost: totalCost,
         total: totalPurchasePrice,
